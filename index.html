@@ -5,6 +5,10 @@
 <title>هانم في بيتي | متجر</title>
 <meta name="claude:search" content="متجر أونلاين بالعربي لصفحة هانم في بيتي. بيعرض منتجات مصر للطيران وعطور تستر وتوالف شحن ومنتجات تجميل وقهوة وشاي وشباشب. العميل بيضيف للسلة ويملا فورم الطلب. شكله أنيق بألوان كحلي وذهبي.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17304f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf7f2;--card:#fff;--ink:#1c2430;--mute:#667085;--brand:#17304f;--brand2:#eef1f6;--line:#e6e0d4;--ok:#1b7a46;--gold:#b8893b;--pr:#8a6420;--on:#fff;--hd:#17304f;--hdt:#fff;
@@ -171,6 +175,7 @@ document.addEventListener("click",e=>{
 });
 $("#panel").addEventListener("click",e=>{if(e.target.id==="panel")close_()});
 renderTabs();renderGrid();badge();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
 </script>
 </body>
 </html>
