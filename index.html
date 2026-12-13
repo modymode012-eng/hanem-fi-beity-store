@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هانم في بيتي | متجر</title>
+<meta name="claude:search" content="متجر أونلاين بالعربي لصفحة هانم في بيتي. بيعرض منتجات مصر للطيران وعطور تستر وتوالف شحن ومنتجات تجميل وقهوة وشاي وشباشب. العميل بيضيف للسلة ويملا فورم الطلب. شكله أنيق بألوان كحلي وذهبي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1c2430;--mute:#667085;--brand:#17304f;--brand2:#eef1f6;--line:#e6e0d4;--ok:#1b7a46;--gold:#b8893b;--pr:#8a6420;--on:#fff;--hd:#17304f;--hdt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161e;--card:#19212c;--ink:#eef1f5;--mute:#9aa6b5;--brand:#d1a24a;--brand2:#232d3a;--line:#2c3745;--ok:#4cc77f;--gold:#d1a24a;--pr:#e0b45c;--on:#1a1306;--hd:#0b1118;--hdt:#f3e7cf;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161e;--card:#19212c;--ink:#eef1f5;--mute:#9aa6b5;--brand:#d1a24a;--brand2:#232d3a;--line:#2c3745;--ok:#4cc77f;--gold:#d1a24a;--pr:#e0b45c;--on:#1a1306;--hd:#0b1118;--hdt:#f3e7cf;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.6}
+header{background:var(--hd);color:var(--hdt);border-bottom:3px solid var(--gold);padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:26px;font-weight:800}
+header p{margin:4px 0 0;opacity:.92;font-size:14px}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.sec{scroll-margin-top:70px;margin-bottom:22px}
+.sec h2{margin:6px 0 10px;font-size:20px;color:var(--brand);border-inline-start:4px solid var(--gold);padding-inline-start:8px}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.p .img{background:var(--brand2);height:110px;display:flex;align-items:center;justify-content:center;font-size:46px}
+.p .b{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p h3{margin:0;font-size:15px;font-weight:600}
+.p small{color:var(--mute)}
+.price{font-weight:800;color:var(--pr)}
+.btn{border:0;background:var(--brand);color:var(--on);font:inherit;font-weight:600;padding:9px 12px;border-radius:10px;cursor:pointer;margin-top:auto}
+.btn.ghost{background:var(--brand2);color:var(--brand)}
+.fab{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--brand);color:var(--on);border:0;border-radius:99px;padding:12px 20px;font:inherit;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:5}
+.panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;overflow-y:auto}
+.panel.open{display:block}
+.sheet{background:var(--card);max-width:520px;margin:0 auto;min-height:100%;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+label{display:block;font-size:14px;margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.tot{display:flex;justify-content:space-between;padding:4px 0}
+.tot.g{font-weight:800;font-size:18px;color:var(--brand)}
+.err{color:#d32f2f;font-size:13px;min-height:18px}
+.ok{background:var(--brand2);border-radius:12px;padding:14px;text-align:center}
+a.btn{display:block;text-align:center;text-decoration:none}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 14px 90px}
+</style>
+</head>
+<body>
+<header><h1>🏠 هانم في بيتي</h1><p>منتجات مصر للطيران • عطور • تجميل • قهوة وشاي • وأكتر</p></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="wrap">
+<div id="grid"></div>
+</div>
+<footer>الدفع مسبق: إنستاباي أو محفظة • الشحن بالبريد المصري عند الاستلام</footer>
+<button class="fab" id="fab">🛒 السلة (<span id="cnt">0</span>)</button>
+
+<div class="panel" id="panel"><div class="sheet" id="sheet"></div></div>
+
+<script>
+// ===== إعدادات: غيّر الأرقام والمنتجات من هنا =====
+const WHATSAPP = "201108576258"; // رقم واتساب الصفحة بصيغة دولية بدون +
+const SHIP_CG = 95;              // شحن القاهرة والجيزة
+const SHIP_OTHER = 105;          // شحن باقي المحافظات
+const WALLET = "01108576258";    // رقم المحفظة اللي العميل يحوّل عليه (راجعه!)
+// أوزان المنتجات: بتظهر في رسالة الواتساب بس عشان تحسبوا الشحن
+const DEF_W = 300;        // وزن افتراضي (جرام) لأي منتج مش متسجل
+const WEIGHT = {1:300,2:30,3:30,4:200,5:250,6:250,7:500,8:500,9:200,10:300,11:250,12:300}; // وزن كل منتج بالجرام (رقم المنتج: الوزن)
+const FEE_PCT = 1;               // نسبة رسوم التحويل % (راجع نسبة محفظتك)
+const PRODUCTS = [ // الأسعار والأسماء تجريبية: عدّلها بتاعتك
+ {id:1,cat:"مصر للطيران",name:"شبشب مصر للطيران",desc:"مريح وخفيف",price:120,e:"🩴"},
+ {id:2,cat:"مصر للطيران",name:"فرشة أسنان شفافة",desc:"من مصر للطيران",price:40,e:"🪥"},
+ {id:3,cat:"مصر للطيران",name:"فرشة أسنان خشب",desc:"صديقة للبيئة",price:45,e:"🪥"},
+ {id:4,cat:"مصر للطيران",name:"طقم مستلزمات سفر",desc:"أصلي من الطيارة",price:150,e:"🧳"},
+ {id:5,cat:"عطور",name:"برفيوم تستر رجالي",desc:"تستر أصلي",price:350,e:"🧴"},
+ {id:6,cat:"عطور",name:"برفيوم تستر حريمي",desc:"تستر أصلي",price:350,e:"🌸"},
+ {id:7,cat:"توالف شحن",name:"توليفة شحن رجالي",desc:"باكدج جاهز",price:200,e:"🎁"},
+ {id:8,cat:"توالف شحن",name:"توليفة شحن حريمي",desc:"باكدج جاهز",price:200,e:"🎀"},
+ {id:9,cat:"تجميل",name:"منتج تجميل",desc:"اكتبي وصف المنتج",price:180,e:"💄"},
+ {id:10,cat:"قهوة وشاي",name:"نسكافيه",desc:"علبة / ظرف",price:90,e:"☕"},
+ {id:11,cat:"قهوة وشاي",name:"شاي لبن",desc:"ظروف جاهزة",price:80,e:"🍵"},
+ {id:12,cat:"قهوة وشاي",name:"قهوة",desc:"تحميص مظبوط",price:100,e:"🫘"}
+];
+// ==================================================
+const $=s=>document.querySelector(s);
+const cats=["الكل",...new Set(PRODUCTS.map(p=>p.cat))];
+let cat="الكل",cart={};
+try{const s=localStorage.getItem("hanem_cart");if(s)cart=JSON.parse(s)||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("hanem_cart",JSON.stringify(cart))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const items=()=>Object.keys(cart).map(id=>({p:PRODUCTS.find(x=>x.id==id),q:cart[id]})).filter(x=>x.p&&x.q>0);
+const sub=()=>items().reduce((a,x)=>a+x.p.price*x.q,0);
+const count=()=>items().reduce((a,x)=>a+x.q,0);
+const GOVS="القاهرة,الجيزة,الإسكندرية,القليوبية,الدقهلية,الشرقية,الغربية,المنوفية,البحيرة,كفر الشيخ,دمياط,بورسعيد,الإسماعيلية,السويس,الفيوم,بني سويف,المنيا,أسيوط,سوهاج,قنا,الأقصر,أسوان,البحر الأحمر,الوادي الجديد,مطروح,شمال سيناء,جنوب سيناء".split(",");
+const totalG=()=>items().reduce((a,x)=>a+(WEIGHT[x.p.id]||DEF_W)*x.q,0);
+const feeFor=a=>Math.ceil(a*FEE_PCT/100);
+function calc(){const g=$("#f_gov")?$("#f_gov").value:"القاهرة";const pay=$("#f_pay")?$("#f_pay").value:"insta";const s=sub(),sh=0,fee=pay==="insta"?0:feeFor(s);return{s,sh,fee,pay,total:s+fee}}
+function sumUpd(){const c=calc();$("#sum").innerHTML=`<div class="tot"><span>المنتجات</span><span>${c.s} جنيه</span></div><div class="tot"><span>الشحن</span><span style="font-size:13px">عند الاستلام (بيتحدد بعد التأكيد حسب الوزن)</span></div><div class="tot"><span>رسوم التحويل</span><span>${c.fee?c.fee+" جنيه (تقريبية)":"بدون رسوم"}</span></div><div class="tot g"><span>المطلوب تحويله</span><span>${c.total} جنيه</span></div>`}
+
+function renderTabs(){$("#tabs").innerHTML=cats.filter(c=>c!=="الكل").map(c=>`<button class="tab" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+const card=p=>`<div class="p"><div class="img">${p.e}</div><div class="b"><h3>${esc(p.name)}</h3><small>${esc(p.desc)}</small><div class="price">${p.price} جنيه</div><button class="btn" data-add="${p.id}">أضف للسلة</button></div></div>`;
+function renderGrid(){
+ $("#grid").innerHTML='<div class="wrap">'+cats.filter(c=>c!=="الكل").map(c=>`<section class="sec" id="sec-${esc(c)}"><h2>${esc(c)}</h2><div class="grid">${PRODUCTS.filter(p=>p.cat===c).map(card).join("")}</div></section>`).join("")+'</div>';
+}
+function badge(){$("#cnt").textContent=count();save()}
+function open_(){ $("#panel").classList.add("open") }
+function close_(){ $("#panel").classList.remove("open") }
+
+function viewCart(){
+ const it=items();
+ let h=`<h2>🛒 سلتك</h2>`;
+ if(!it.length){h+=`<p>السلة فاضية.</p><button class="btn ghost" data-close style="width:100%">كمّل تسوّق</button>`}
+ else{
+  h+=it.map(x=>`<div class="row"><div><b>${esc(x.p.name)}</b><br><small>${x.p.price} جنيه</small></div>
+  <div class="qty"><button data-dec="${x.p.id}">−</button><b>${x.q}</b><button data-inc="${x.p.id}">+</button></div></div>`).join("");
+  h+=`<div class="tot" style="margin-top:12px"><span>المنتجات</span><span>${sub()} جنيه</span></div>
+  <div class="tot"><span>الشحن</span><span style="font-size:13px">عند الاستلام: من ${SHIP_CG} للقاهرة والجيزة • من ${SHIP_OTHER} لباقي المحافظات، وبيزيد مع الوزن</span></div>
+  <div class="tot g"><span>إجمالي المنتجات</span><span>${sub()} جنيه</span></div>
+  <p style="color:var(--mute);font-size:13px">الشحن بالبريد المصري بيتدفع عند الاستلام، وبنحدده بعد تأكيد الطلب حسب الوزن.</p>
+  <button class="btn" data-checkout style="width:100%;margin-top:12px">إتمام الطلب</button>
+  <button class="btn ghost" data-close style="width:100%;margin-top:8px">كمّل تسوّق</button>`}
+ $("#sheet").innerHTML=h;open_();
+}
+function viewForm(){
+ $("#sheet").innerHTML=`<h2>بيانات الطلب</h2>
+ <label>الاسم</label><input id="f_name" autocomplete="name">
+ <label>رقم الموبايل</label><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel">
+ <label>المحافظة</label><select id="f_gov">${GOVS.map(g=>`<option>${g}</option>`).join("")}</select>
+ <label>العنوان بالتفصيل</label><textarea id="f_addr" rows="3"></textarea>
+ <label>ملاحظات (اختياري)</label><input id="f_note">
+ <label>طريقة الدفع (مسبق)</label><select id="f_pay"><option value="insta">إنستاباي (بدون رسوم)</option><option value="wallet">محفظة كاش (بتتضاف رسوم التحويل)</option></select><div class="ok" style="text-align:right;margin:10px 0;font-size:14px">💳 حوّل على الرقم <b>${WALLET}</b> (إنستاباي أو محفظة). الدفع بإنستاباي من غير رسوم، وبالمحفظة بتتضاف رسوم التحويل على المبلغ.<br>🚚 الشحن بالبريد المصري بيتدفع عند الاستلام، وبنحدد قيمته بعد تأكيد الطلب.</div>
+ <div class="err" id="err"></div>
+ <div id="sum"></div>
+ <button class="btn" data-send style="width:100%;margin-top:10px">تأكيد الطلب</button>
+ <button class="btn ghost" data-cart style="width:100%;margin-top:8px">رجوع للسلة</button>`;
+ $("#f_gov").onchange=sumUpd;$("#f_pay").onchange=sumUpd;sumUpd();
+}
+function send(){
+ const v=id=>$(id).value.trim();
+ const name=v("#f_name"),phone=v("#f_phone"),addr=v("#f_addr");
+ const e=$("#err");
+ if(name.length<3){e.textContent="اكتب اسمك بالكامل";return}
+ if(!/^01[0-25]\d{8}$/.test(phone.replace(/\s/g,""))){e.textContent="رقم الموبايل غير صحيح (11 رقم يبدأ بـ 01)";return}
+ if(addr.length<8){e.textContent="اكتب العنوان بالتفصيل";return}
+ const no="H"+Date.now().toString().slice(-6);
+ const lines=items().map(x=>`• ${x.p.name} × ${x.q} = ${x.p.price*x.q} جنيه`).join("\n");
+ const c=calc(),total=c.total;
+ const msg=`طلب جديد #${no}\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${v("#f_gov")}\nالعنوان: ${addr}\n${v("#f_note")?"ملاحظات: "+v("#f_note")+"\n":""}\n${lines}\nالوزن التقريبي: ${(totalG()/1000).toFixed(1)} كجم\nالشحن: عند الاستلام (يتحدد بعد التقفيل)\nطريقة الدفع: ${c.pay==="insta"?"إنستاباي":"محفظة"}\nرسوم التحويل: ${c.fee} جنيه\nالإجمالي المحوّل: ${total} جنيه\n(صورة التحويل مرفقة)`;
+ $("#sheet").innerHTML=`<div class="ok"><h2>✅ تم تجهيز طلبك #${no}</h2>
+ <p>حوّل <b>${total} جنيه</b> على رقم <b>${WALLET}</b>، وبعدين اضغط الزرار وابعت صورة التحويل على واتساب عشان نأكد الطلب ونشحنه.</p>
+ <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">إرسال الطلب 📲</a>
+ <button class="btn ghost" data-done style="width:100%;margin-top:8px">تم</button></div>`;
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ const d=t.dataset;
+ if(d.c){const s=document.getElementById("sec-"+d.c);if(s)s.scrollIntoView({behavior:"smooth"})}
+ else if(d.add){cart[d.add]=(cart[d.add]||0)+1;badge();t.textContent="✓ اتضاف";setTimeout(()=>t.textContent="أضف للسلة",800)}
+ else if(d.inc){cart[d.inc]++;badge();viewCart()}
+ else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];badge();viewCart()}
+ else if("close" in d)close_();
+ else if("checkout" in d)viewForm();
+ else if("cart" in d)viewCart();
+ else if("send" in d)send();
+ else if("done" in d){cart={};badge();close_()}
+ else if(t.id==="fab")viewCart();
+});
+$("#panel").addEventListener("click",e=>{if(e.target.id==="panel")close_()});
+renderTabs();renderGrid();badge();
+</script>
+</body>
+</html>
